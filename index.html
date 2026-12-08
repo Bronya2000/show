@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>咖啡 · 处理与烘焙  |  从可可到熟豆</title>
-  <!-- Google Fonts 提升排版质感 -->
+  <title>Porto Azzurro · 地中海生态文化小镇</title>
+  <!-- 引入字体与图标库，增加优雅感 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     * {
       margin: 0;
@@ -16,529 +17,824 @@
     }
 
     body {
-      background-color: #F9F6F0; /* 暖白基底，像咖啡纸袋 */
       font-family: 'Inter', sans-serif;
-      color: #2E241F;
+      background-color: #f9f5f0;
+      color: #1e2b2f;
       line-height: 1.5;
-      padding: 2.5rem 1.5rem;
+      scroll-behavior: smooth;
     }
 
-    .main-container {
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* 蓝白地中海配色体系 */
+    :root {
+      --aegean: #1f6f8f;
+      --aegean-light: #3c9ec4;
+      --white: #ffffff;
+      --sand: #e8dccc;
+      --stone: #d9cdb8;
+      --deep: #1e2b2f;
+      --gold: #c9a87c;
+      --olive: #6b7c5e;
+      --sunset: #f2b279;
+      --sea-mist: #d9e9f0;
+    }
+
+    .container {
       max-width: 1280px;
       margin: 0 auto;
+      padding: 0 32px;
     }
 
-    /* 标题区域 */
-    .page-header {
-      text-align: center;
-      margin-bottom: 3.5rem;
+    /* 导航 */
+    .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 0;
+      z-index: 10;
+      color: white;
+      text-shadow: 0 2px 8px rgba(0, 20, 30, 0.3);
     }
 
-    .page-header h1 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 600;
-      font-size: 3.2rem;
-      letter-spacing: -0.02em;
-      color: #3C2A21;
-      margin-bottom: 0.75rem;
-    }
-
-    .page-header .subhead {
-      font-size: 1.1rem;
-      color: #6F5B4F;
-      font-weight: 400;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      border-bottom: 1px solid #D9C7B0;
-      display: inline-block;
-      padding-bottom: 0.6rem;
-    }
-
-    /* 通用section卡片样式 */
-    .section-card {
-      background: #FFFFFFF2;
-      backdrop-filter: blur(2px);
-      border-radius: 32px;
-      padding: 2.2rem 2rem;
-      margin-bottom: 3rem;
-      box-shadow: 0 12px 28px -8px rgba(60, 42, 33, 0.08), 0 4px 12px rgba(0,0,0,0.02);
-      border: 1px solid #EFE6DB;
-    }
-
-    .section-title {
+    .navbar .container {
       display: flex;
-      align-items: baseline;
-      gap: 1rem;
-      margin-bottom: 2rem;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .section-title h2 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 600;
-      font-size: 2rem;
-      color: #3C2A21;
-      letter-spacing: -0.01em;
-    }
-
-    .section-title .emojii-badge {
+    .logo {
       font-size: 1.8rem;
-      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: white;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .logo span {
+      font-weight: 400;
+      font-size: 1rem;
+      margin-left: 8px;
       opacity: 0.9;
     }
 
-    .section-title .divider {
-      flex: 1;
-      height: 2px;
-      background: linear-gradient(90deg, #E3D5C8, transparent);
-      margin-left: 0.5rem;
-    }
-
-    /* 处理法网格 —— 5种方法 */
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .process-card {
-      background: #FEFCFA;
-      border-radius: 24px;
-      padding: 1.6rem 1.3rem;
-      border: 1px solid #EAE0D6;
-      transition: all 0.25s ease;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.01);
-    }
-
-    .process-card:hover {
-      border-color: #C6B2A0;
-      box-shadow: 0 10px 20px -10px rgba(80, 60, 45, 0.15);
-      transform: translateY(-3px);
-      background: #FFFFFF;
-    }
-
-    .process-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
-
-    .process-card h3 {
-      font-size: 1.4rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.4rem;
-      color: #2E241F;
-    }
-
-    .process-sub {
-      font-size: 0.8rem;
+    .nav-links {
+      display: flex;
+      gap: 40px;
       font-weight: 500;
+      font-size: 0.95rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #A0846E;
-      margin-bottom: 1rem;
-      border-bottom: 1px dashed #D9CBBF;
-      padding-bottom: 0.6rem;
+      letter-spacing: 0.5px;
     }
 
-    .process-desc {
-      font-size: 0.9rem;
-      color: #4D3E36;
-      margin-bottom: 1rem;
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      transition: opacity 0.2s;
     }
 
-    .flavor-tags {
+    .nav-links a:hover {
+      opacity: 0.8;
+    }
+
+    /* 主视觉 */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      background: linear-gradient(rgba(20, 40, 55, 0.25), rgba(20, 40, 55, 0.3)), url('https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=2074&auto=format&fit=crop') no-repeat center center/cover;
+      background-attachment: fixed;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      padding: 0 24px;
+    }
+
+    .hero h1 {
+      font-size: 5rem;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      text-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      font-weight: 700;
+    }
+
+    .hero .tagline {
+      font-size: 1.4rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-bottom: 32px;
+      text-transform: uppercase;
+    }
+
+    .hero .subhead {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 48px;
+      opacity: 0.9;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--aegean);
+      color: white;
+      padding: 16px 40px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: background 0.3s, transform 0.2s;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn:hover {
+      background-color: #155a75;
+      transform: translateY(-3px);
+    }
+
+    /* 通用区块样式 */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      text-align: center;
+      margin-bottom: 16px;
+      color: var(--deep);
+    }
+
+    .section-sub {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 64px;
+      color: #4a5c62;
+      font-size: 1.1rem;
+    }
+
+    /* 数据卡片 */
+    .stats-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.5rem;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 48px;
     }
 
-    .flavor-tag {
-      background: #F2EBE3;
-      padding: 0.25rem 0.7rem;
-      border-radius: 30px;
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: #5E4A3C;
-      letter-spacing: 0.01em;
-      border: 1px solid #E0D3C7;
+    .stat-card {
+      background: white;
+      padding: 32px 24px;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      min-width: 180px;
+      flex: 1 0 180px;
+      border-bottom: 4px solid var(--aegean-light);
+      transition: transform 0.2s;
     }
 
-    .origin-note {
-      margin-top: 1rem;
-      font-size: 0.75rem;
-      color: #8C7567;
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-      font-weight: 450;
+    .stat-card:hover {
+      transform: translateY(-6px);
     }
 
-    .origin-note span {
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--aegean);
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #5d6f75;
+      margin-top: 8px;
+    }
+
+    /* 五个功能区卡片 */
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .zone-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s;
+      border: 1px solid #f0e9e0;
+    }
+
+    .zone-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 40px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .zone-icon {
+      font-size: 2.4rem;
+      color: var(--aegean);
+      padding: 30px 0 10px;
+      text-align: center;
+    }
+
+    .zone-content {
+      padding: 20px 24px 30px;
+      text-align: center;
+    }
+
+    .zone-content h3 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      color: var(--deep);
+    }
+
+    .zone-size {
+      display: inline-block;
+      background: var(--sea-mist);
+      color: var(--aegean);
       font-weight: 600;
-      color: #6F5443;
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
     }
 
-    /* 现代发酵特殊样式 */
-    .process-card.modern {
-      background: #FAF4EE;
-      border-color: #D6C0AE;
+    .zone-content p {
+      color: #3f535a;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
     }
 
-    /* 烘焙部分——两列布局 */
-    .roast-flex {
+    .zone-features {
+      list-style: none;
+      font-size: 0.9rem;
+      color: #5d6f75;
+      text-align: left;
+      padding-left: 16px;
+      border-left: 2px solid var(--gold);
+      margin-top: 18px;
+    }
+
+    .zone-features li {
+      margin-bottom: 6px;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .zone-features li::before {
+      content: "•";
+      color: var(--aegean-light);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* 经济与可持续双栏 */
+    .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 2rem;
+      gap: 60px;
+      align-items: start;
     }
 
-    @media (max-width: 850px) {
-      .roast-flex {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-      }
+    .info-box {
+      background: white;
+      border-radius: 32px;
+      padding: 40px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.04);
+      height: 100%;
     }
 
-    /* 烘焙曲线/阶段 */
-    .roast-stages {
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
-    }
-
-    .stage-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 0.8rem 1rem;
-      background: #FCF9F6;
-      border-radius: 16px;
-      border-left: 5px solid #B28C74;
-      transition: 0.15s;
-    }
-
-    .stage-item:hover {
-      background: #F7F0EA;
-    }
-
-    .stage-temp {
-      font-weight: 700;
-      font-size: 1rem;
-      min-width: 70px;
-      color: #6B4E3A;
-      letter-spacing: -0.01em;
-    }
-
-    .stage-info h4 {
-      font-weight: 600;
-      font-size: 1rem;
-      margin-bottom: 0.2rem;
-      color: #362A22;
-    }
-
-    .stage-info p {
-      font-size: 0.85rem;
-      color: #6A5548;
-    }
-
-    .first-crack {
-      border-left-color: #C46B3A;
-      background: #FEF5EE;
-    }
-
-    .second-crack {
-      border-left-color: #7A4A2E;
-      background: #F8EEE8;
-    }
-
-    /* 烘焙度卡片 */
-    .roast-levels {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .level-card {
+    .info-box h3 {
+      font-size: 2rem;
+      margin-bottom: 24px;
+      color: var(--aegean);
       display: flex;
       align-items: center;
-      gap: 1rem;
-      background: #FFFFFF;
-      border-radius: 18px;
-      padding: 1rem 1.3rem;
-      border: 1px solid #EADDD1;
-      transition: all 0.2s;
+      gap: 12px;
     }
 
-    .level-card:hover {
-      border-color: #C8B2A0;
-      background: #FEFCFA;
+    .info-box ul {
+      list-style: none;
     }
 
-    .level-bean {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.1), 0 2px 6px rgba(0,0,0,0.05);
-    }
-
-    .light-bean { background: #C49A6C; }
-    .medium-bean { background: #9C7A5B; }
-    .medium-dark-bean { background: #6B4F3A; }
-    .dark-bean { background: #3D2E26; }
-
-    .level-info {
-      flex: 1;
-    }
-
-    .level-info h4 {
-      font-weight: 700;
-      font-size: 1rem;
+    .info-box li {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee7dd;
       display: flex;
       justify-content: space-between;
-      color: #2E241F;
-    }
-
-    .level-info h4 span {
       font-weight: 500;
-      font-size: 0.8rem;
-      color: #A38777;
     }
 
-    .level-info p {
-      font-size: 0.8rem;
-      color: #665248;
-      margin-top: 0.25rem;
-      line-height: 1.4;
+    .info-box li:last-child {
+      border-bottom: none;
     }
 
-    /* 小标注 */
-    .temp-hint {
-      margin-top: 1.2rem;
-      background: #E9E0D7;
-      border-radius: 30px;
-      padding: 0.5rem 1rem;
-      font-size: 0.75rem;
+    .value {
+      color: var(--aegean);
+      font-weight: 700;
+    }
+
+    .sustain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    .sustain-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .sustain-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--sea-mist);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--aegean);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .sustain-text h4 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .sustain-text p {
+      color: #5d6f75;
+      font-size: 0.95rem;
+    }
+
+    /* 问答块 */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .qa-card {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+      border-left: 6px solid var(--aegean);
+    }
+
+    .qa-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      color: var(--deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qa-card h4 i {
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .qa-card p {
+      color: #3f535a;
+      font-size: 0.98rem;
+    }
+
+    /* 预算 */
+    .budget-table {
+      background: white;
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.05);
+      margin-top: 40px;
+    }
+
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid #efe8de;
+    }
+
+    .budget-row.total {
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--aegean);
+      padding-top: 24px;
+      margin-top: 8px;
+      border-top: 2px solid var(--stone);
+    }
+
+    .budget-label {
       font-weight: 500;
-      color: #4C3F36;
-      display: inline-block;
-      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    /* 辅助图片或图标点缀 */
-    .bean-icon {
-      display: inline-block;
-      width: 18px;
-      height: 18px;
-      background: #B28C74;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(45deg);
-      margin-right: 4px;
+    .budget-bar {
+      flex: 1;
+      height: 8px;
+      background: #eee7dd;
+      border-radius: 8px;
+      margin: 0 24px;
+      overflow: hidden;
+    }
+
+    .budget-fill {
+      height: 100%;
+      background: var(--aegean-light);
+      border-radius: 8px;
+    }
+
+    .budget-amount {
+      font-weight: 600;
+      min-width: 120px;
+      text-align: right;
     }
 
     /* 页脚 */
-    .footer-note {
+    .footer {
+      background: var(--deep);
+      color: white;
+      padding: 60px 0 30px;
+      margin-top: 40px;
+    }
+
+    .footer .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .footer-brand h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      opacity: 0.7;
+      max-width: 300px;
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 80px;
+      flex-wrap: wrap;
+    }
+
+    .footer-col h4 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      color: var(--gold);
+    }
+
+    .footer-col a {
+      display: block;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .footer-col a:hover {
+      color: white;
+    }
+
+    .copyright {
       text-align: center;
-      margin-top: 2rem;
-      font-size: 0.8rem;
-      color: #A28E7E;
-      border-top: 1px solid #E5D8CD;
-      padding-top: 2rem;
-      letter-spacing: 0.02em;
+      padding-top: 60px;
+      opacity: 0.5;
+      font-size: 0.85rem;
     }
 
     /* 响应式 */
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 3.2rem; }
+      .hero .tagline { font-size: 1rem; }
+      .nav-links { display: none; }
+      .two-col { grid-template-columns: 1fr; gap: 30px; }
+      .qa-grid { grid-template-columns: 1fr; }
+      .budget-row { flex-wrap: wrap; gap: 10px; }
+      .budget-bar { order: 3; width: 100%; margin: 8px 0; }
+    }
+
     @media (max-width: 600px) {
-      body { padding: 1.5rem 1rem; }
-      .section-card { padding: 1.5rem 1.2rem; }
-      .page-header h1 { font-size: 2.2rem; }
-      .section-title h2 { font-size: 1.6rem; }
-      .process-grid { grid-template-columns: 1fr; }
-      .stage-temp { min-width: 60px; }
+      .hero h1 { font-size: 2.4rem; }
+      .section-title { font-size: 2rem; }
+      .container { padding: 0 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="main-container">
-    <!-- 标题 -->
-    <header class="page-header">
-      <h1>从樱桃到熟豆</h1>
-      <div class="subhead">processing & roasting</div>
-    </header>
-
-    <!-- 第一部分：加工处理法 -->
-    <section class="section-card">
-      <div class="section-title">
-        <h2>加工处理法</h2>
-        <span class="emojii-badge">🍒</span>
-        <div class="divider"></div>
+  <!-- 导航 -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">PORTO AZZURRO <span>生态文化小镇</span></div>
+      <div class="nav-links">
+        <a href="#concept">愿景</a>
+        <a href="#zones">空间</a>
+        <a href="#economy">经济</a>
+        <a href="#sustainability">可持续</a>
+        <a href="#qa">问答</a>
       </div>
-
-      <div class="process-grid">
-        <!-- 水洗 -->
-        <article class="process-card">
-          <div class="process-icon">💧</div>
-          <h3>水洗</h3>
-          <div class="process-sub">Washed</div>
-          <p class="process-desc">去果皮果肉，发酵洗掉果胶，冲洗干燥。干净通透，酸质明亮，花香、柑橘感强。</p>
-          <div class="flavor-tags">
-            <span class="flavor-tag">花香</span>
-            <span class="flavor-tag">柑橘</span>
-            <span class="flavor-tag">明亮酸</span>
-          </div>
-          <div class="origin-note"><span>📍</span> 哥伦比亚 · 肯尼亚</div>
-        </article>
-
-        <!-- 日晒 -->
-        <article class="process-card">
-          <div class="process-icon">☀️</div>
-          <h3>日晒</h3>
-          <div class="process-sub">Natural</div>
-          <p class="process-desc">整颗咖啡樱桃直接晒干，果肉糖分渗入豆子。甜感高，果香浓郁，莓果、红酒发酵感。</p>
-          <div class="flavor-tags">
-            <span class="flavor-tag">莓果</span>
-            <span class="flavor-tag">红酒</span>
-            <span class="flavor-tag">高甜</span>
-          </div>
-          <div class="origin-note"><span>📍</span> 埃塞俄比亚 · 巴西</div>
-        </article>
-
-        <!-- 蜜处理 -->
-        <article class="process-card">
-          <div class="process-icon">🍯</div>
-          <h3>蜜处理</h3>
-          <div class="process-sub">Honey</div>
-          <p class="process-desc">去皮，保留部分果胶再晾晒，分白蜜、黄蜜、红蜜、黑蜜。酸甜均衡，甜感柔和。</p>
-          <div class="flavor-tags">
-            <span class="flavor-tag">平衡</span>
-            <span class="flavor-tag">柔和甜</span>
-            <span class="flavor-tag">果胶感</span>
-          </div>
-          <div class="origin-note"><span>📍</span> 哥斯达黎加</div>
-        </article>
-
-        <!-- 湿刨法 -->
-        <article class="process-card">
-          <div class="process-icon">🌧️</div>
-          <h3>湿刨法</h3>
-          <div class="process-sub">Giling Basah</div>
-          <p class="process-desc">印尼主流，半干燥后脱壳再晒干。低酸、醇厚，草本、香料调性，曼特宁即此工艺。</p>
-          <div class="flavor-tags">
-            <span class="flavor-tag">草本</span>
-            <span class="flavor-tag">香料</span>
-            <span class="flavor-tag">醇厚</span>
-          </div>
-          <div class="origin-note"><span>📍</span> 印度尼西亚 · 曼特宁</div>
-        </article>
-
-        <!-- 现代发酵处理 (稍宽一些) -->
-        <article class="process-card modern">
-          <div class="process-icon">🧪</div>
-          <h3>现代发酵</h3>
-          <div class="process-sub">厌氧 / CO₂浸渍</div>
-          <p class="process-desc">厌氧发酵、二氧化碳浸渍，风味更强烈、有特殊水果香气，精品豆常用。</p>
-          <div class="flavor-tags">
-            <span class="flavor-tag">强烈水果</span>
-            <span class="flavor-tag">特殊发酵</span>
-            <span class="flavor-tag">精品</span>
-          </div>
-          <div class="origin-note"><span>📍</span> 全球精品处理厂</div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 第二部分：烘焙 -->
-    <section class="section-card">
-      <div class="section-title">
-        <h2>烘焙 · 生豆到熟豆</h2>
-        <span class="emojii-badge">🔥</span>
-        <div class="divider"></div>
-      </div>
-
-      <div class="roast-flex">
-        <!-- 左侧：烘焙阶段 -->
-        <div class="roast-stages">
-          <div class="stage-item">
-            <div class="stage-temp">~150°C</div>
-            <div class="stage-info">
-              <h4>脱水阶段</h4>
-              <p>豆子失水，由绿转黄，干草味</p>
-            </div>
-          </div>
-          <div class="stage-item">
-            <div class="stage-temp">150–190°C</div>
-            <div class="stage-info">
-              <h4>美拉德反应</h4>
-              <p>产生坚果、焦糖香气</p>
-            </div>
-          </div>
-          <div class="stage-item first-crack">
-            <div class="stage-temp">≈195°C</div>
-            <div class="stage-info">
-              <h4>一爆 · 第一爆裂</h4>
-              <p>水汽膨胀开裂，浅烘/中烘大多在此前后出炉，果香、酸感突出</p>
-            </div>
-          </div>
-          <div class="stage-item second-crack">
-            <div class="stage-temp">约210–230°C</div>
-            <div class="stage-info">
-              <h4>二爆 · 第二爆裂</h4>
-              <p>结构二次断裂，油脂渗出，进入中深/深烘，酸味减弱，焦香、烟熏感变强</p>
-            </div>
-          </div>
-          <div class="stage-item" style="border-left-color: #6A8A7A; background: #F4F7F5;">
-            <div class="stage-temp">⚡ 出炉</div>
-            <div class="stage-info">
-              <h4>快速风冷</h4>
-              <p>立刻终止烘焙，锁定风味</p>
-            </div>
-          </div>
-          <div class="temp-hint">
-            ⏱️ 烘焙温度区间 180–230℃ · 依豆种与烘焙师曲线调整
-          </div>
-        </div>
-
-        <!-- 右侧：烘焙分级 -->
-        <div class="roast-levels">
-          <div class="level-card">
-            <div class="level-bean light-bean"></div>
-            <div class="level-info">
-              <h4>浅烘 <span>Light</span></h4>
-              <p>浅棕，表面无油。果酸、花香、茶感明显，适合手冲、美式。</p>
-            </div>
-          </div>
-          <div class="level-card">
-            <div class="level-bean medium-bean"></div>
-            <div class="level-info">
-              <h4>中烘 <span>Medium</span></h4>
-              <p>栗棕色，酸甜平衡，坚果、巧克力、焦糖香。百搭，手冲、奶咖都合适。</p>
-            </div>
-          </div>
-          <div class="level-card">
-            <div class="level-bean medium-dark-bean"></div>
-            <div class="level-info">
-              <h4>中深烘 <span>Medium-Dark</span></h4>
-              <p>棕褐色，少量出油，苦感上来，甜感扎实。</p>
-            </div>
-          </div>
-          <div class="level-card">
-            <div class="level-bean dark-bean"></div>
-            <div class="level-info">
-              <h4>深烘 <span>Dark</span></h4>
-              <p>深褐近黑色，大量出油，酸度很低，烟熏、黑巧克力，适合意式浓缩、拿铁。</p>
-            </div>
-          </div>
-          <div style="display: flex; justify-content: flex-end; margin-top: 0.5rem;">
-            <span style="font-size: 0.75rem; color: #A28E7E; background: #F3EDE6; padding: 0.35rem 1rem; border-radius: 30px;">🔥 一爆至二爆之间决定烘焙度</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 页脚备注 -->
-    <div class="footer-note">
-      ☕ 咖啡樱桃 → 生豆 → 熟豆 · 工艺与风味
     </div>
-  </div>
+  </nav>
+
+  <!-- 主视觉 -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1 class="serif">Porto Azzurro</h1>
+      <div class="tagline">地中海风情 · 生态文化旅游小镇</div>
+      <p class="subhead">12 km² 蓝白之境，8亿元构建旅游与生活共生的永续经济。</p>
+      <a href="#concept" class="btn">探索规划</a>
+    </div>
+  </header>
+
+  <!-- 总体定位 -->
+  <section id="concept">
+    <div class="container">
+      <h2 class="section-title">不止于风景，更是一座运营中的小镇</h2>
+      <p class="section-sub">灵感源自希腊爱琴海、意大利五渔村与西班牙滨海小镇。低密度开发，白墙蓝窗，拱形小巷，将旅游收入转化为长期运营的血液。</p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">12 km²</div>
+          <div class="stat-label">用地面积</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">8 亿元</div>
+          <div class="stat-label">总预算</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">80万</div>
+          <div class="stat-label">年接待游客</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1,000元</div>
+          <div class="stat-label">人均消费</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">8 亿元</div>
+          <div class="stat-label">年收入预期</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5个功能区 -->
+  <section id="zones" style="background: #f4efe9;">
+    <div class="container">
+      <h2 class="section-title">五区共生</h2>
+      <p class="section-sub">从滨海消费到生态农业，每个区域承担明确的经济与生活职能，避免单一观光依赖。</p>
+      <div class="zone-grid">
+        <!-- A -->
+        <div class="zone-card">
+          <div class="zone-icon"><i class="fas fa-umbrella-beach"></i></div>
+          <div class="zone-content">
+            <h3>A. 滨海旅游核心区</h3>
+            <div class="zone-size">2 km²</div>
+            <p>第一视觉吸引力，游客主要消费区。</p>
+            <ul class="zone-features">
+              <li>滨海步道 & 游艇码头</li>
+              <li>蓝白风格商业街</li>
+              <li>海滨广场 & 观景平台</li>
+              <li>特色餐厅 / 咖啡馆 / 精品店</li>
+            </ul>
+          </div>
+        </div>
+        <!-- B -->
+        <div class="zone-card">
+          <div class="zone-icon"><i class="fas fa-bed"></i></div>
+          <div class="zone-content">
+            <h3>B. 度假住宿区</h3>
+            <div class="zone-size">3 km²</div>
+            <p>提供过夜收入，提升人均消费。</p>
+            <ul class="zone-features">
+              <li>精品酒店 & 度假公寓</li>
+              <li>民宿村落</li>
+              <li>小型度假村</li>
+              <li>泳池与休闲配套</li>
+            </ul>
+          </div>
+        </div>
+        <!-- C -->
+        <div class="zone-card">
+          <div class="zone-icon"><i class="fas fa-palette"></i></div>
+          <div class="zone-content">
+            <h3>C. 文化体验区</h3>
+            <div class="zone-size">2 km²</div>
+            <p>延长停留时间，从一日游升级为体验游。</p>
+            <ul class="zone-features">
+              <li>地中海风情博物馆</li>
+              <li>手工陶艺坊</li>
+              <li>葡萄酒与橄榄油体验中心</li>
+              <li>小型剧场 / 节庆广场</li>
+            </ul>
+          </div>
+        </div>
+        <!-- D -->
+        <div class="zone-card">
+          <div class="zone-icon"><i class="fas fa-seedling"></i></div>
+          <div class="zone-content">
+            <h3>D. 生态农业与低影响住宅</h3>
+            <div class="zone-size">3 km²</div>
+            <p>降低维护成本，提供本地食材，增强可持续性。</p>
+            <ul class="zone-features">
+              <li>橄榄园 / 葡萄园 / 有机菜园</li>
+              <li>低密度本地住宅</li>
+              <li>生态公园</li>
+              <li>开放绿地与徒步径</li>
+            </ul>
+          </div>
+        </div>
+        <!-- E -->
+        <div class="zone-card">
+          <div class="zone-icon"><i class="fas fa-water"></i></div>
+          <div class="zone-content">
+            <h3>E. 基础设施与后勤区</h3>
+            <div class="zone-size">2 km²</div>
+            <p>保证城市正常运转，避免旅游区过度拥挤。</p>
+            <ul class="zone-features">
+              <li>道路与停车场</li>
+              <li>供水 / 污水处理 / 能源站</li>
+              <li>垃圾处理</li>
+              <li>员工宿舍与管理中心</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 经济逻辑 & 可持续 -->
+  <section id="economy">
+    <div class="container">
+      <h2 class="section-title">经济结构与可持续策略</h2>
+      <p class="section-sub">复合收入模型 + 生态设计，让小镇在财务与环境上都能长期健康运转。</p>
+      <div class="two-col">
+        <!-- 收入与预算 -->
+        <div class="info-box">
+          <h3><i class="fas fa-chart-line" style="color: var(--gold);"></i> 钱从哪里来？</h3>
+          <ul>
+            <li>酒店与民宿收入 <span class="value">≈ 2.8 亿</span></li>
+            <li>餐饮与零售消费 <span class="value">≈ 2.2 亿</span></li>
+            <li>景点门票与体验项目 <span class="value">≈ 1.0 亿</span></li>
+            <li>游艇码头与停车收费 <span class="value">≈ 0.6 亿</span></li>
+            <li>节庆活动与会议旅游 <span class="value">≈ 0.8 亿</span></li>
+            <li>本地农产品销售 <span class="value">≈ 0.6 亿</span></li>
+            <li style="font-weight: 700; color: var(--aegean); border-bottom: none; padding-top: 16px;">年收入合计 ≈ 8 亿元</li>
+          </ul>
+          <h3 style="margin-top: 32px;"><i class="fas fa-coins" style="color: var(--gold);"></i> 8亿元预算分配</h3>
+          <div class="budget-row">
+            <div class="budget-label"><i class="fas fa-road"></i> 基础设施</div>
+            <div class="budget-bar"><div class="budget-fill" style="width: 40%;"></div></div>
+            <div class="budget-amount">3.2 亿元</div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-label"><i class="fas fa-store"></i> 旅游核心区</div>
+            <div class="budget-bar"><div class="budget-fill" style="width: 25%;"></div></div>
+            <div class="budget-amount">2.0 亿元</div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-label"><i class="fas fa-hotel"></i> 度假住宿配套</div>
+            <div class="budget-bar"><div class="budget-fill" style="width: 17.5%;"></div></div>
+            <div class="budget-amount">1.4 亿元</div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-label"><i class="fas fa-landmark"></i> 文化体验设施</div>
+            <div class="budget-bar"><div class="budget-fill" style="width: 10%;"></div></div>
+            <div class="budget-amount">0.8 亿元</div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-label"><i class="fas fa-tree"></i> 生态与景观</div>
+            <div class="budget-bar"><div class="budget-fill" style="width: 5%;"></div></div>
+            <div class="budget-amount">0.4 亿元</div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-label"><i class="fas fa-shield-alt"></i> 管理与应急储备</div>
+            <div class="budget-bar"><div class="budget-fill" style="width: 2.5%;"></div></div>
+            <div class="budget-amount">0.2 亿元</div>
+          </div>
+          <div class="budget-row total">
+            <div class="budget-label">总计</div>
+            <div class="budget-amount">8.0 亿元</div>
+          </div>
+        </div>
+
+        <!-- 可持续策略 -->
+        <div class="info-box" id="sustainability">
+          <h3><i class="fas fa-leaf" style="color: var(--olive);"></i> 可持续性策略</h3>
+          <div class="sustain-list">
+            <div class="sustain-item">
+              <div class="sustain-icon"><i class="fas fa-globe-europe"></i></div>
+              <div class="sustain-text">
+                <h4>环境可持续</h4>
+                <p>控制建筑密度，保留自然海岸线；污水处理与中水回用；太阳能与节能照明；限制机动车进入核心景区；保留橄榄园、葡萄园作为开放空间。</p>
+              </div>
+            </div>
+            <div class="sustain-item">
+              <div class="sustain-icon"><i class="fas fa-chart-pie"></i></div>
+              <div class="sustain-text">
+                <h4>经济可持续</h4>
+                <p>发展“旅游+消费+体验+农产品”复合收入；淡季通过会议、节庆、研学旅游平衡收入；本地居民参与服务业，减少外部依赖。</p>
+              </div>
+            </div>
+            <div class="sustain-item">
+              <div class="sustain-icon"><i class="fas fa-users"></i></div>
+              <div class="sustain-text">
+                <h4>社会可持续</h4>
+                <p>提供本地就业；建设低价住宅或员工宿舍；避免旅游区完全“贵族化”；保留小型商业和手工作坊氛围。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作业问答 -->
+  <section id="qa" style="background: #f4efe9;">
+    <div class="container">
+      <h2 class="section-title">核心问答</h2>
+      <p class="section-sub">关于资金、回本、社区影响与经济逻辑的清晰回答。</p>
+      <div class="qa-grid">
+        <div class="qa-card">
+          <h4><i class="fas fa-question-circle"></i> Q1: How will the project be funded?</h4>
+          <p>It will be funded by the 800 million yuan construction budget. After opening, funding will come from hotel accommodation, food and beverage, ticketed attractions, experience workshops, yacht fees, parking, and local product sales.</p>
+        </div>
+        <div class="qa-card">
+          <h4><i class="fas fa-clock"></i> Q2: How long to become self-sustaining?</h4>
+          <p>If annual tourist revenue reaches around 800 million yuan, the project could cover its annual operating costs within the first year. Full capital recovery will take longer, depending on occupancy rates, seasonality, and maintenance costs.</p>
+        </div>
+        <div class="qa-card">
+          <h4><i class="fas fa-hand-holding-heart"></i> Q3: Help or harm nearby communities?</h4>
+          <p>It will help nearby communities by creating jobs, supporting local agriculture, and increasing demand for local food and crafts. If well managed, it will not drain excessive resources because it uses compact tourism development and protected green space.</p>
+        </div>
+        <div class="qa-card">
+          <h4><i class="fas fa-lightbulb"></i> Q4: Economic logic behind the design?</h4>
+          <p>The design concentrates tourist spending in the coastal core while using low-density ecology and local production to reduce long-term maintenance costs. This makes the city more than a scenic attraction—it becomes a working tourist economy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <h2>Porto Azzurro</h2>
+        <p>地中海风情 · 生态文化旅游小镇<br>12 km² 蓝白之境，永续运营的旅游经济体。</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>探索</h4>
+          <a href="#concept">愿景</a>
+          <a href="#zones">空间结构</a>
+          <a href="#economy">经济模型</a>
+        </div>
+        <div class="footer-col">
+          <h4>策略</h4>
+          <a href="#sustainability">可持续性</a>
+          <a href="#qa">作业问答</a>
+          <a href="#">预算明细</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <a href="#">hello@portoazzurro.com</a>
+          <a href="#">+86 21 8888 0000</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2025 Porto Azzurro Eco-Cultural Town. 项目宣传网站 · 仅供展示
+    </div>
+  </footer>
 </body>
 </html>
